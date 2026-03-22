@@ -1,0 +1,20 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Boilerplate",
+  "login": "Sign In",
+  "loginWithGoogle": "Sign in with Google",
+  "logout": "Sign Out",
+  "home": "Home",
+  "settings": "Settings",
+  "theme": "Theme",
+  "lightTheme": "Light",
+  "darkTheme": "Dark",
+  "systemTheme": "System",
+  "language": "Language",
+  "welcome": "Welcome, {name}!",
+  "@welcome": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
+}

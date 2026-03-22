@@ -1,0 +1,15 @@
+{
+  "@@locale": "es",
+  "appTitle": "Flutter Boilerplate",
+  "login": "Iniciar Sesión",
+  "loginWithGoogle": "Iniciar sesión con Google",
+  "logout": "Cerrar Sesión",
+  "home": "Inicio",
+  "settings": "Configuración",
+  "theme": "Tema",
+  "lightTheme": "Claro",
+  "darkTheme": "Oscuro",
+  "systemTheme": "Sistema",
+  "language": "Idioma",
+  "welcome": "¡Bienvenido, {name}!"
+}
