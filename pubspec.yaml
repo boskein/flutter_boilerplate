@@ -1,5 +1,5 @@
 name: flutter_boilerplate
-description: Production-ready Flutter boilerplate with Clean Architecture, BLoC, GoRouter, themes, i18n. Supports Firebase or Supabase.
+description: Production-ready Flutter boilerplate with Clean Architecture, BLoC, Supabase, GoRouter, themes, i18n.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -12,13 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # Backend (choose one — both included, toggle in injection.dart)
-  # Firebase
-  firebase_core: ^3.8.0
-  firebase_auth: ^5.5.0
-  cloud_firestore: ^5.6.0
-  google_sign_in: ^6.2.2
-  # Supabase
+  # Backend — Supabase
   supabase_flutter: ^2.8.0
 
   # State Management

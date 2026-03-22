@@ -3,9 +3,6 @@ class AppConstants {
 
   static const String appName = 'Flutter Boilerplate';
 
-  // Firebase collection names
-  static const String usersCollection = 'users';
-
   // Supabase table names
   static const String usersTable = 'users';
 

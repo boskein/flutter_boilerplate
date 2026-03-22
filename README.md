@@ -1,17 +1,17 @@
 # Flutter Boilerplate 🚀
 
-Production-ready Flutter starter template with Clean Architecture.
+Production-ready Flutter starter template with Clean Architecture and Supabase.
 
 ## Features
 
-- 🔐 **Google Authentication** with Firebase
+- 🔐 **Google Authentication** with Supabase
 - 🎨 **Light/Dark/System Themes** with persistence
 - 🌍 **Multi-language Support** (English & Spanish, easily extensible)
 - 🧭 **GoRouter Navigation** with Auth Guards
 - 🏗️ **Clean Architecture** (Domain → Data → Presentation)
 - 📦 **BLoC State Management**
 - 💉 **Dependency Injection** with GetIt
-- 🔥 **Firestore User Storage**
+- 🗄️ **Supabase** (Auth + Database + Row Level Security)
 - 🖼️ **Native Splash Screen**
 - 🎨 **Material 3** with Google Fonts
 
@@ -46,14 +46,6 @@ lib/
     └── splash/             # Splash screen
 ```
 
-## Backend Options
-
-This boilerplate supports **both Firebase and Supabase**. Toggle in `lib/main.dart`:
-
-```dart
-const Backend activeBackend = Backend.supabase; // or Backend.firebase
-```
-
 ## Setup
 
 ### 1. Clone & Install
@@ -63,21 +55,17 @@ cd flutter_boilerplate
 flutter pub get
 ```
 
-### 2a. Firebase Setup
-1. Create a project at [Firebase Console](https://console.firebase.google.com)
-2. Add an iOS app with your bundle ID
-3. Download `GoogleService-Info.plist` → place in `ios/Runner/`
-4. Add an Android app with your package name
-5. Download `google-services.json` → place in `android/app/`
-6. Enable **Google Sign-In** in Firebase Auth
-7. Enable **Cloud Firestore**
-
-### 2b. Supabase Setup (Recommended)
+### 2. Supabase Setup
 1. Create a project at [supabase.com](https://supabase.com)
-2. Copy your **Project URL** and **anon key** → paste in `lib/main.dart`
+2. Copy **Project URL** and **anon key** → paste in `lib/main.dart`
 3. Go to Authentication → Providers → Enable **Google**
-4. Run the SQL migration in `supabase/migrations/001_create_users.sql`
-5. Set up deep link: `io.supabase.flutterboilerplate://login-callback/`
+   - Add your Google OAuth Client ID and Secret
+4. Run the SQL migration in SQL Editor:
+   ```sql
+   -- Copy contents of supabase/migrations/001_create_users.sql
+   ```
+5. Configure deep link redirect URL in Supabase dashboard:
+   `io.supabase.flutterboilerplate://login-callback/`
 
 ### 3. iOS Configuration
 Add to `ios/Runner/Info.plist`:
@@ -87,23 +75,34 @@ Add to `ios/Runner/Info.plist`:
   <dict>
     <key>CFBundleURLSchemes</key>
     <array>
-      <string>YOUR_REVERSED_CLIENT_ID</string>
+      <string>io.supabase.flutterboilerplate</string>
     </array>
   </dict>
 </array>
 ```
 
-### 4. Generate Localizations
+### 4. Android Configuration
+Add to `android/app/src/main/AndroidManifest.xml` inside `<activity>`:
+```xml
+<intent-filter>
+  <action android:name="android.intent.action.VIEW" />
+  <category android:name="android.intent.category.DEFAULT" />
+  <category android:name="android.intent.category.BROWSABLE" />
+  <data android:scheme="io.supabase.flutterboilerplate" android:host="login-callback" />
+</intent-filter>
+```
+
+### 5. Generate Localizations
 ```bash
 flutter gen-l10n
 ```
 
-### 5. Generate Splash Screen
+### 6. Generate Splash Screen
 ```bash
 dart run flutter_native_splash:create
 ```
 
-### 6. Run
+### 7. Run
 ```bash
 flutter run
 ```
@@ -121,6 +120,10 @@ flutter run
 2. Translate the values
 3. Run `flutter gen-l10n`
 4. Add locale to `supportedLocales` in `app.dart`
+
+## Supabase SQL
+
+The `supabase/migrations/` folder contains SQL migrations. Run them in order in the Supabase SQL Editor.
 
 ## License
 
