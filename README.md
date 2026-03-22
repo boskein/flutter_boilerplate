@@ -46,6 +46,14 @@ lib/
     └── splash/             # Splash screen
 ```
 
+## Backend Options
+
+This boilerplate supports **both Firebase and Supabase**. Toggle in `lib/main.dart`:
+
+```dart
+const Backend activeBackend = Backend.supabase; // or Backend.firebase
+```
+
 ## Setup
 
 ### 1. Clone & Install
@@ -55,7 +63,7 @@ cd flutter_boilerplate
 flutter pub get
 ```
 
-### 2. Firebase Setup
+### 2a. Firebase Setup
 1. Create a project at [Firebase Console](https://console.firebase.google.com)
 2. Add an iOS app with your bundle ID
 3. Download `GoogleService-Info.plist` → place in `ios/Runner/`
@@ -63,6 +71,13 @@ flutter pub get
 5. Download `google-services.json` → place in `android/app/`
 6. Enable **Google Sign-In** in Firebase Auth
 7. Enable **Cloud Firestore**
+
+### 2b. Supabase Setup (Recommended)
+1. Create a project at [supabase.com](https://supabase.com)
+2. Copy your **Project URL** and **anon key** → paste in `lib/main.dart`
+3. Go to Authentication → Providers → Enable **Google**
+4. Run the SQL migration in `supabase/migrations/001_create_users.sql`
+5. Set up deep link: `io.supabase.flutterboilerplate://login-callback/`
 
 ### 3. iOS Configuration
 Add to `ios/Runner/Info.plist`:
